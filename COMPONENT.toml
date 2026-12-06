@@ -1,0 +1,26 @@
+# ---
+# schema: .sigmaos-component JSON schema
+# ---
+
+[component]
+name = "sigmaos-keyboard-manager"
+kind = "system_tool"
+version = "0.1.0"
+format = "bash"
+id = "sigmaos-keyboard-manager"
+license = "GPL-3.0-or-later"
+description = "XKB keyboard layout management via localectl — list layouts/variants, show current, set layout (GNOME Settings/Debian keyboard-configuration-style)."
+
+[component.metadata]
+category = "sigmaos"
+branch = "main"
+docs = "github-wiki"
+
+[contract]
+provides = ["keyboard_management"]
+depends_on = []
+
+[maturity]
+status = "Stable"
+test_evidence = "bash -n clean; current/list/options verified against live localectl"
+next_milestone = ""

@@ -1,0 +1,88 @@
+#!/usr/bin/env bash
+# sigmaos-keyboard-manager — XKB keyboard layout management for SigmaOS.
+# Wraps localectl/systemd-localed: list layouts, show current, set layout.
+# Inspired by GNOME Settings keyboard panel and Debian keyboard-configuration.
+#
+# Commands:
+#   sigmaos-keyboard-manager list [LAYOUT]   List layouts (or variants of LAYOUT)
+#   sigmaos-keyboard-manager current         Show active layout/variant/model
+#   sigmaos-keyboard-manager set LAYOUT [VARIANT]
+#   sigmaos-keyboard-manager options         List common XKB options
+#   -h, --help                               Show this help
+#
+# Exit code: 0 ok, 1 usage error, 2 localectl unavailable.
+
+set -u
+
+PROG="sigmaos-keyboard-manager"
+LOCALCTL="${SIGMAOS_KB_LOCALCTL:-localectl}"
+SUDO="${SIGMAOS_SUDO:-sudo}"
+
+usage() {
+    cat <<EOF
+Usage: $PROG <command> [args]
+
+  list [LAYOUT]              List XKB layouts, or variants of LAYOUT
+  current                    Show active layout, variant, model, options
+  set LAYOUT [VARIANT]       Set system keyboard layout (needs root)
+  options                    List common XKB options (grp: toggles etc.)
+  -h, --help                 Show this help
+
+Examples:
+  $PROG list us
+  $PROG set us dvorak
+  $PROG set de neo
+EOF
+}
+
+have_localectl() { command -v "$LOCALCTL" >/dev/null 2>&1; }
+
+cmd_list() {
+    have_localectl || { echo "$PROG: localectl not found (systemd-localed required)" >&2; return 2; }
+    if [[ -n "${1:-}" ]]; then
+        "$LOCALCTL" list-x11-keymap-layouts | grep -i "^$1" || true
+        echo "-- variants --"
+        "$LOCALCTL" list-x11-keymap-variants "$1" 2>/dev/null || true
+    else
+        "$LOCALCTL" list-x11-keymap-layouts
+    fi
+}
+
+cmd_current() {
+    have_localectl || { echo "$PROG: localectl not found" >&2; return 2; }
+    localectl status 2>/dev/null | sed -n '/VC Keymap\|X11 Layout\|X11 Model\|X11 Variant\|X11 Options/p' \
+        | sed 's/^ */  /'
+}
+
+cmd_set() {
+    local layout="${1:-}" variant="${2:-}"
+    [[ -z "$layout" ]] && { echo "Usage: $PROG set LAYOUT [VARIANT]" >&2; return 1; }
+    have_localectl || { echo "$PROG: localectl not found" >&2; return 2; }
+    # Validate the layout exists before changing anything.
+    if ! "$LOCALCTL" list-x11-keymap-layouts 2>/dev/null | grep -qx "$layout"; then
+        echo "$PROG: unknown layout '$layout' (see: $PROG list)" >&2
+        return 1
+    fi
+    if [[ -n "$variant" ]]; then
+        echo "Setting keyboard: $layout ($variant)"
+        "$SUDO" "$LOCALCTL" set-x11-keymap-layout "$layout" "$variant"
+    else
+        echo "Setting keyboard: $layout"
+        "$SUDO" "$LOCALCTL" set-x11-keymap-layout "$layout"
+    fi
+}
+
+cmd_options() {
+    have_localectl || { echo "$PROG: localectl not found" >&2; return 2; }
+    "$LOCALCTL" list-x11-keymap-options 2>/dev/null | grep -E '^(grp|lv3|compose|caps|terminate)' || \
+        "$LOCALCTL" list-x11-keymap-options
+}
+
+case "${1:-current}" in
+    list)     shift; cmd_list "$@" ;;
+    current|"") cmd_current ;;
+    set)      shift; cmd_set "$@" ;;
+    options)  cmd_options ;;
+    -h|--help|help) usage; exit 0 ;;
+    *) echo "$PROG: unknown command: $1" >&2; usage >&2; exit 1 ;;
+esac
