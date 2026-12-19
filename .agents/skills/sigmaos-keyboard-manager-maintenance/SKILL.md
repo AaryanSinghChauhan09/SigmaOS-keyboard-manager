@@ -1,6 +1,6 @@
 ---
 name: sigmaos-keyboard-manager-maintenance
-description: Maintain SigmaOS-keyboard-manager (sigmaos): XKB keyboard layout management via localectl — list layouts/variants, show current, set layout (GNOME Settings/Debian keyboard-configuration-style).
+description: "Maintain SigmaOS-keyboard-manager (sigmaos): XKB keyboard layout management via localectl — list layouts/variants, show current, set layout (GNOME Settings/Debian keyboard-configuration-style)."
 ---
 
 # SigmaOS-keyboard-manager Maintenance & Parity Skill
