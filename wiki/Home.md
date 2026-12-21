@@ -4,7 +4,7 @@ XKB keyboard layout management via localectl — list layouts/variants, show cur
 
 ## Overview
 
-`SigmaOS-keyboard-manager` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-keyboard-manager` — XKB keyboard layout management via localectl — list layouts/variants, show current, set layout (GNOME Settings/Debian keyboard-configuration-style). It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
