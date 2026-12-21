@@ -3,7 +3,7 @@ name = "sigmaos-keyboard-manager"
 version = "0.1.0"
 edition = "2021"
 license = "GPL-3.0-or-later"
-description = "SigmaOS component: SigmaOS-keyboard-manager"
+description = "XKB keyboard layout management via localectl â list layouts/variants, show current, set layout (GNOME Settings/Debian keyboard-configuration-style)."
 [[bin]]
 name = "sigmaos-keyboard-manager"
 path = "src/main.rs"
