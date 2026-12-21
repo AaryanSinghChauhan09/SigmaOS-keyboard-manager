@@ -1,6 +1,7 @@
 # Changelog
 
-## [0.1.0] - 2026-12-06
+## Unreleased
 
 ### Added
-- Initial SigmaOS keyboard-manager component
+
+- initial keyboard-manager component (2026-12-06, `3ba4fa7`)
