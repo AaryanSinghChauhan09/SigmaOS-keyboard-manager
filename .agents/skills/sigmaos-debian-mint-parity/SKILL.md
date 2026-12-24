@@ -1,6 +1,6 @@
 ---
 name: sigmaos-debian-mint-parity
-description: Debian trixie and Linux Mint parity rules for SigmaOS-keyboard-manager (sigmaos, Rust).
+description: Debian trixie and Linux Mint parity rules for SigmaOS-keyboard-manager (sigmaos, Shell).
 ---
 
 # SigmaOS-keyboard-manager — Debian & Linux Mint Parity Skill
