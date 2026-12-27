@@ -2,8 +2,8 @@
 
 - **Description:** XKB keyboard layout management via localectl — list layouts/variants, show current, set layout (GNOME Settings/Debian keyboard-configuration-style).
 - **Kind:** system_tool
-- **Language:** Rust · **Maturity:** Stable
-- **Implementation:** Rust crate — 1 source file(s), ~50 non-empty LOC + shell tool(s): `sigmaos-keyboard-manager`
+- **Language:** shell · **Maturity:** Stable
+- **Implementation:** shell tool(s): `sigmaos-keyboard-manager`
 - **Tests:** `tests/` present
 - **Provides:** `keyboard_management`
 
@@ -31,10 +31,6 @@ bash -n clean; current/list/options verified against live localectl
 ## Quick start
 
 ```sh
-(no build recipe — see AGENTS.md)
-```
-
-```sh
 ./sigmaos-keyboard-manager --help
 ```
 
@@ -46,7 +42,8 @@ bash -n clean; current/list/options verified against live localectl
 ## Build & Test
 
 ```sh
-(no build recipe — see AGENTS.md)
+bash -n sigmaos-keyboard-manager
+./sigmaos-keyboard-manager
 ```
 
 ## Agent notes
