@@ -1,0 +1,1 @@
+**SigmaOS-keyboard-manager** · [Repository](https://github.com/AaryanSinghChauhan09/SigmaOS-keyboard-manager) · [Issues](https://github.com/AaryanSinghChauhan09/SigmaOS-keyboard-manager/issues) · [SigmaOS Wiki](https://github.com/AaryanSinghChauhan09/SigmaOS/wiki)
