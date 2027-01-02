@@ -1,6 +1,7 @@
 ## SigmaOS-keyboard-manager
 
 - [Home](Home.md)
+- [Development-Plan](Development-Plan.md) — SigmaOS-keyboard-manager — Development Plan
 - [keyboard-manager_Wiki](keyboard-manager_Wiki.md) — SigmaOS-keyboard-manager Component Wiki
 
 ## Fleet
